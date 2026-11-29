@@ -9,7 +9,9 @@ import { connectMongoDB } from './db/connectMongoDB.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { notFoundHandler } from './middleware/notFoundHandler.js';
 import { logger } from './middleware/logger.js';
+import cookieParser from 'cookie-parser';
 import notesRoutes from './routes/notesRoutes.js';
+import authRoutes from './routes/authRoutes.js';
 
 const PORT = process.env.PORT ?? 3000;
 
@@ -21,11 +23,13 @@ const app = express();
 app.use(logger);
 app.use(helmet());
 app.use(express.json());
+app.use(cookieParser());
 app.use(cors({ origin: '*' }));
 
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(openApiSpec));
 
 app.use(notesRoutes);
+app.use(authRoutes);
 
 app.use(errors());
 
