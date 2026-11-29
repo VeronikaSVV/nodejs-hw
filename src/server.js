@@ -31,9 +31,9 @@ app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(openApiSpec));
 app.use(notesRoutes);
 app.use(authRoutes);
 
-app.use(errors());
-
 app.use(notFoundHandler);
+
+app.use(errors());
 
 app.use(errorHandler);
 
