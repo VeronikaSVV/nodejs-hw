@@ -82,6 +82,7 @@ export const requestResetEmail = async (req, res) => {
     const template = handlebars.compile(await readFile(templatePath, 'utf8'));
     try {
       await sendEmail({
+        from: process.env.SMTP_FROM,
         to: user.email,
         subject: 'Password reset',
         html: template({ username: user.username ?? user.email, resetUrl, link: resetUrl }),
